@@ -1,0 +1,5 @@
+title: "Where do design sensitivities come from?"
+description: "An introduction to fem2d, a small finite element code from my PhD with hand-derived shape sensitivities, told through an arch that snaps through."
+date: 2026-12-25
+categories: ["Python"]
+image: snap-through.png

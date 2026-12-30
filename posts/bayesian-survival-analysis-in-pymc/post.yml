@@ -1,0 +1,5 @@
+title: "Bayesian survival analysis in PyMC"
+description: "What I learned building bayes-survival, a small PyMC library for survival models, and how I checked it against lifelines and a published benchmark."
+date: 2026-12-25
+categories: ["Machine learning"]
+image: survival-curves.png

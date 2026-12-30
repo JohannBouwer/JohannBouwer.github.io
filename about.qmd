@@ -15,8 +15,8 @@ The two have more in common than you might think. In both, you have a model that
 ### What do I write about?
 
 - **Making decisions with uncertainty**, for example [how many croissants a bakery should bake](posts/stocking-with-uncertainty/index.ipynb).
-- **Bayesian statistics**, for example [survival analysis in PyMC](https://ryanbalshaw.github.io/sjmelck_pages/blog/bayesian-survival-analysis-in-pymc/).
-- **Optimisation and surrogate models**, starting with [radial basis functions](https://ryanbalshaw.github.io/sjmelck_pages/blog/rbf-models/) and leading up to [the arch from my PhD](https://ryanbalshaw.github.io/sjmelck_pages/blog/design-sensitivities-with-fem2d/).
+- **Bayesian statistics**, for example [survival analysis in PyMC](posts/bayesian-survival-analysis-in-pymc/index.ipynb).
+- **Optimisation and surrogate models**, starting with [radial basis functions](https://ryanbalshaw.github.io/sjmelck_pages/blog/rbf-models/) and leading up to [the arch from my PhD](posts/design-sensitivities-with-fem2d/index.ipynb).
 
 ### What have I built?
 

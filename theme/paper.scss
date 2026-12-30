@@ -80,3 +80,5 @@ table, .table {
   main table { display: block; overflow-x: auto; }
 }
 figcaption, .figure-caption { font-size: 13px; color: #5C544A; }
+
+.math.display { display: block; overflow-x: auto; overflow-y: hidden; font-size: 0.9em; }
