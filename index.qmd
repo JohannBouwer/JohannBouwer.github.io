@@ -1,10 +1,35 @@
 ---
-title: "Johann Bouwer"
+pagetitle: "Johann Bouwer"
+page-layout: custom
 listing:
-  contents: posts/*/index.ipynb
-  type: default
-  sort: "date desc"
-  fields: [title, description, date, categories]
-  categories: true
-  feed: true
+  - id: posts
+    contents: posts/*/index.ipynb
+    type: default
+    sort: "date desc"
+    fields: [image, title, description, date]
+    image-align: right
+    feed: true
 ---
+
+:::::: {.home}
+::::: {.home-about}
+# Johann Bouwer
+
+[PhD in Mechanical Engineering, University of Pretoria]{.credential}
+
+I'm a data scientist working on Bayesian modelling, causal inference and marketing analytics. Before that I was an engineer. The two have more in common than you might think. In both, you have a model that is never quite right, and you still have to make a decision with it. Those are the problems I like most, where knowing how *unsure* you are is part of the answer.
+
+[More about me](about.qmd)
+:::::
+
+::::: {.home-main}
+## Posts
+
+::: {#posts}
+:::
+
+## Work I like
+
+{{< include _recommended.md >}}
+:::::
+::::::
