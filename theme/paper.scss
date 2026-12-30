@@ -1,0 +1,82 @@
+/*-- scss:defaults --*/
+$body-bg: #F7F3EC;
+$body-color: #1F1B16;
+$primary: #1F5A73;
+$secondary: #5C544A;
+$link-color: #1F5A73;
+$border-color: #E3DBCE;
+$text-muted: #5C544A;
+$code-color: #1F1B16;
+$code-bg: #EFE9DF;
+$code-block-bg: #EFE9DF;
+$navbar-bg: #F7F3EC;
+$navbar-fg: #1F1B16;
+$navbar-hl: #1F5A73;
+$footer-bg: #F7F3EC;
+$footer-fg: #5C544A;
+
+$font-family-sans-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+$font-family-monospace: "IBM Plex Mono", Consolas, Menlo, monospace;
+$headings-font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+$headings-font-weight: 600;
+$headings-color: #1F1B16;
+$font-size-root: 16px;
+$h1-font-size: 36px;
+$h2-font-size: 26px;
+$h3-font-size: 19px;
+$border-radius: 2px;
+$grid-body-width: 680px;
+
+/*-- scss:rules --*/
+body { line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+h1, h2, h3, h4 { text-wrap: balance; }
+h1 { line-height: 1.15; letter-spacing: -0.01em; }
+h2, .h2 { border-bottom: 0; margin-top: 48px; line-height: 1.2; }
+
+.navbar { border-bottom: 1px solid #E3DBCE; }
+.navbar-title { font-family: $headings-font-family; font-weight: 600; }
+
+a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid #1F5A73;
+  outline-offset: 2px;
+}
+
+#title-block-header .description {
+  font-family: $headings-font-family;
+  font-size: 20px;
+  line-height: 1.45;
+  color: #5C544A;
+}
+
+.quarto-listing-default .quarto-post { border-bottom: 1px solid #E3DBCE; }
+.quarto-post .listing-title a { color: #1F1B16; text-decoration: none; }
+.quarto-post .listing-title a:hover { color: #1F5A73; }
+.quarto-post .listing-date { font-feature-settings: "tnum"; }
+div.quarto-post .listing-categories .listing-category,
+.quarto-title .quarto-categories .quarto-category {
+  border: 0;
+  border-radius: 2px;
+  background: #EFE9DF;
+  color: #5C544A;
+  opacity: 1;
+  text-transform: none;
+}
+
+details.code-fold > summary { font-size: 14px; color: #5C544A; }
+div.sourceCode { border: 0; border-radius: 2px; }
+.cell-output img { max-width: 100%; height: auto; }
+.cell-output pre { font-size: 14px; }
+
+table, .table {
+  font-size: 14px;
+  font-feature-settings: "tnum";
+  border-top: 2px solid #1F1B16;
+  border-bottom: 1px solid #CBBFAD;
+}
+@media (max-width: 575px) {
+  main table { display: block; overflow-x: auto; }
+}
+figcaption, .figure-caption { font-size: 13px; color: #5C544A; }

@@ -1,0 +1,38 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - about.qmd
+    - posts/*/index.ipynb
+  resources:
+    - theme/fonts/*
+
+website:
+  title: "Johann Bouwer"
+  site-url: https://johannbouwer.github.io
+  open-graph: true
+  navbar:
+    right:
+      - text: About
+        href: about.qmd
+      - icon: github
+        href: https://github.com/JohannBouwer
+        aria-label: GitHub
+      - icon: linkedin
+        href: https://www.linkedin.com/in/johann-mynhardt-bouwer-3086a3293/
+        aria-label: LinkedIn
+      - icon: envelope
+        href: mailto:bouwer2608@gmail.com
+        aria-label: Email
+      - icon: rss
+        href: index.xml
+        aria-label: RSS feed
+
+format:
+  html:
+    theme: theme/paper.scss
+    highlight-style: theme/paper.theme
+    include-in-header: theme/fonts.html
+    code-fold: true
+    toc: false

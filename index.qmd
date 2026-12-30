@@ -1,0 +1,10 @@
+---
+title: "Johann Bouwer"
+listing:
+  contents: posts/*/index.ipynb
+  type: default
+  sort: "date desc"
+  fields: [title, description, date, categories]
+  categories: true
+  feed: true
+---

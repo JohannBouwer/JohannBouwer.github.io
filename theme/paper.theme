@@ -1,0 +1,28 @@
+{
+  "text-color": "#1F1B16",
+  "background-color": "#EFE9DF",
+  "line-number-color": "#857B6D",
+  "text-styles": {
+    "Keyword": {"text-color": "#9E2F28"},
+    "ControlFlow": {"text-color": "#9E2F28"},
+    "Import": {"text-color": "#9E2F28"},
+    "Operator": {"text-color": "#5C544A"},
+    "Function": {"text-color": "#1F5A73"},
+    "BuiltIn": {"text-color": "#1F5A73"},
+    "DataType": {"text-color": "#1F5A73"},
+    "Attribute": {"text-color": "#1F5A73"},
+    "Constant": {"text-color": "#7A4E0C"},
+    "DecVal": {"text-color": "#7A4E0C"},
+    "BaseN": {"text-color": "#7A4E0C"},
+    "Float": {"text-color": "#7A4E0C"},
+    "String": {"text-color": "#3D6B45"},
+    "Char": {"text-color": "#3D6B45"},
+    "SpecialChar": {"text-color": "#7A4E0C"},
+    "VerbatimString": {"text-color": "#3D6B45"},
+    "SpecialString": {"text-color": "#3D6B45"},
+    "Comment": {"text-color": "#655C50", "italic": true},
+    "Documentation": {"text-color": "#655C50", "italic": true},
+    "Error": {"text-color": "#B42318"},
+    "Warning": {"text-color": "#B42318"}
+  }
+}

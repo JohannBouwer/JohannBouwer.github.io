@@ -1,0 +1,5 @@
+title: "Stocking with uncertainty"
+description: "Two products, one forecast and two very different answers. How to use model uncertainty to make a decision, with a simulated bakery in Python."
+date: 2026-12-25
+categories: ["Machine learning"]
+image: same-forecast.png
