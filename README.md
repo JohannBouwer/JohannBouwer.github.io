@@ -15,6 +15,11 @@ set `UV_CACHE_DIR` to a short folder such as `C:\Users\<you>\.uvc` and retry.
 Edit only `notebook.py` and `post.yml`. `index.ipynb` is generated, but commit it.
 Hide a cell's code in marimo to leave the code out of the post. Interactive cells stop the build.
 
+## The DAG app
+
+The app in `posts/draw-your-marketing-dag/app` is generated from the `dag-mmm` repo.
+After changing it there, run `uv run python tools/build_dag_app.py ../dag-mmm`.
+
 ## Preview
 
 `uv run quarto preview`

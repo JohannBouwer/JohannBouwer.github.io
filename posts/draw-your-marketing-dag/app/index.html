@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/favicon.ico" />
+    <!-- Preload is necessary because we show these images when we disconnect from the server,
+    but at that point we cannot load these images from the server -->
+    <link rel="preload" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/gradient-yHQUC_QB.png" as="image" />
+    <link rel="preload" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/noise-60BoTA8O.png" as="image" />
+    <!-- Preload the fonts -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/Lora-VariableFont_wght-CZceb_kH.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/PTSans-Regular-Bam3NpBI.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/PTSans-Bold-C_DwAp7Z.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/FiraMono-Regular-CEsLFVD9.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/FiraMono-Medium-D5MAsWEG.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/FiraMono-Bold-C6PDArdf.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="a marimo app" />
+    <link rel="apple-touch-icon" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/apple-touch-icon.png" />
+    <link rel="manifest" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/manifest.json" />
+
+    <style>body{--removed-body-scroll-bar-size:0px}</style>
+
+    <script data-marimo="true">
+      function __resizeIframe(obj) {
+        const scrollbarHeight = 20; // Max between windows, mac, and linux
+
+        function setHeight() {
+          // Guard against race condition where iframe isn't ready
+          if (!obj.contentWindow?.document?.documentElement) {
+            return;
+          }
+          const element = obj.contentWindow.document.documentElement;
+          // If there is no vertical scrollbar, we don't need to resize the iframe
+          if (element.scrollHeight === element.clientHeight) {
+            return;
+          }
+
+          // Create a new height that includes the scrollbar height if it's visible
+          const hasHorizontalScrollbar = element.scrollWidth > element.clientWidth;
+          const newHeight = element.scrollHeight + (hasHorizontalScrollbar ? scrollbarHeight : 0);
+
+          // Only update the height if it's different from the current height
+          if (obj.style.height !== `${newHeight}px`) {
+            obj.style.height = `${newHeight}px`;
+          }
+        }
+
+        // Resize the iframe to the height of the content and bottom scrollbar height
+        setHeight();
+
+        // Resize the iframe when the content changes
+        const resizeObserver = new ResizeObserver((_entries) => {
+          setHeight();
+        });
+        // Only observe if iframe content is ready
+        if (obj.contentWindow?.document?.body) {
+          resizeObserver.observe(obj.contentWindow.document.body);
+        }
+      }
+    </script>
+    <marimo-filename hidden>notebook.py</marimo-filename>
+    <!-- TODO(Trevor): Legacy, required by VS Code plugin. Remove when plugin is updated (see marimo/server/_templates/template.py) -->
+    <marimo-version data-version="0.26.1" hidden></marimo-version>
+    <marimo-user-config data-config="{&quot;display&quot;: {&quot;theme&quot;: &quot;dark&quot;, &quot;code_editor_font_size&quot;: 14, &quot;cell_output&quot;: &quot;below&quot;, &quot;default_width&quot;: &quot;full&quot;, &quot;dataframes&quot;: &quot;rich&quot;, &quot;default_table_page_size&quot;: 10, &quot;default_table_max_columns&quot;: 50, &quot;reference_highlighting&quot;: true, &quot;code_lens&quot;: true}, &quot;formatting&quot;: {&quot;line_length&quot;: 79, &quot;infer_types&quot;: &quot;off&quot;}, &quot;keymap&quot;: {&quot;preset&quot;: &quot;default&quot;, &quot;overrides&quot;: {}}, &quot;runtime&quot;: {&quot;auto_instantiate&quot;: false, &quot;auto_reload&quot;: &quot;off&quot;, &quot;reactive_tests&quot;: true, &quot;on_cell_change&quot;: &quot;autorun&quot;, &quot;watcher_on_save&quot;: &quot;lazy&quot;, &quot;output_max_bytes&quot;: 8000000, &quot;serve_cached_sessions_in_apps&quot;: false, &quot;std_stream_max_bytes&quot;: 1000000, &quot;pythonpath&quot;: [], &quot;default_sql_output&quot;: &quot;auto&quot;, &quot;default_auto_download&quot;: [], &quot;default_csv_encoding&quot;: &quot;utf-8&quot;, &quot;show_tracebacks&quot;: false, &quot;cache_cells&quot;: false, &quot;pin_modules&quot;: true}, &quot;save&quot;: {&quot;autosave&quot;: &quot;off&quot;, &quot;autosave_delay&quot;: 1000, &quot;format_on_save&quot;: false}, &quot;server&quot;: {&quot;host&quot;: &quot;127.0.0.1&quot;, &quot;port&quot;: null, &quot;proxy&quot;: null, &quot;base_url&quot;: &quot;&quot;, &quot;allow_origins&quot;: [], &quot;headless&quot;: false, &quot;watch&quot;: false, &quot;skew_protection&quot;: true, &quot;timeout&quot;: null, &quot;token_password&quot;: null, &quot;token_password_file&quot;: null, &quot;include_code&quot;: false, &quot;redirect_console_to_browser&quot;: false, &quot;skip_update_check&quot;: false, &quot;session_cookie_secure&quot;: false, &quot;session_cookie_partitioned&quot;: false, &quot;session_secret&quot;: null, &quot;browser&quot;: &quot;default&quot;, &quot;follow_symlink&quot;: false, &quot;disable_file_downloads&quot;: false}, &quot;package_management&quot;: {&quot;manager&quot;: &quot;uv&quot;}, &quot;language_servers&quot;: {&quot;pylsp&quot;: {&quot;enabled&quot;: false, &quot;enable_mypy&quot;: true, &quot;enable_ruff&quot;: true, &quot;enable_flake8&quot;: false, &quot;enable_pydocstyle&quot;: false, &quot;enable_pylint&quot;: false, &quot;enable_pyflakes&quot;: false}}, &quot;diagnostics&quot;: {&quot;sql_linter&quot;: true}, &quot;lint&quot;: {&quot;select&quot;: [], &quot;ignore&quot;: []}, &quot;experimental&quot;: {&quot;isolate_apps&quot;: false, &quot;debugger&quot;: false, &quot;line_timing&quot;: false, &quot;execution_type&quot;: &quot;relaxed&quot;}, &quot;snippets&quot;: {&quot;custom_paths&quot;: [], &quot;include_default_snippets&quot;: true}, &quot;datasources&quot;: {}, &quot;file_browser&quot;: null, &quot;sharing&quot;: null, &quot;venv&quot;: {&quot;path&quot;: null, &quot;writable&quot;: false}, &quot;cache&quot;: {&quot;verification&quot;: &quot;off&quot;, &quot;store&quot;: null, &quot;loader&quot;: &quot;lazy&quot;}, &quot;signing&quot;: {&quot;trusted_signers&quot;: {}, &quot;private_key_path&quot;: null}}" hidden></marimo-user-config>
+    <marimo-server-token data-token="unused" hidden></marimo-server-token>
+    <!-- /TODO -->
+    <title>DAG to MMM</title>
+    <script type="module" crossorigin src="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/index-BS9OPV3Q.js"></script>
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/react-CaKr0epQ.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/react-dom-D1vpmnA3.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/compiler-runtime-9wvElW8N.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/isArrayLikeObject-DH7ctiDt.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/_baseSet-DAbS0RDv.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/objects-rLPlQ3X_.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-COAsv3dY.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/jsx-runtime-lTuChwRC.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/fullscreen-1ZlO9MEQ.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/now-CtjbmM3c.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/clsx-DB0hHKMi.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/cn-BKfX5HOQ.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useEvent-9NY2PKGK.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/menu-items-VvkswZPD.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/urls-Bmkau2Zk.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/uuid-BTvr7n5Y.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/config-CGU8CBNi.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/use-toast-B1oMBlNq.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/createLucideIcon-DrOsZ82w.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/check-DvDXCyTc.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/use-restore-focus-DoCpFgIj.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/circle-B6rWE--X.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/button-Cb9ETn9D.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/once-Cr6lHalz.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/numbers-DU2LW74J.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/input-3AN5uE3r.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/select-DIXNMrX4.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/toast-BDi22Oyo.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/tooltip-BXqG7rap.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/paths-Dy0H32lC.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/database-zap-Doxb5Eic.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/alert-dialog-Cl_n5y-X.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/requests-DCYXw25u.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/write-secret-modal-DbbX27NB.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/trash-2-D7BpN5uv.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/preload-helper-CRzLMJPS.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/purify.es-BXhPiKO5.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/errors-B5n99Weg.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/cjs-B2XXOp2p.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-4gTaBdHM.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/marked.esm-Xy0JXi05.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-hs9TsZfv.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-CR_81mKA.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/capabilities-CVJpoLmI.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-nQN6MJFa.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-Dj1uoOq1.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-DQOZjU_1.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-DKeU3t07.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-BUO58MVG.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/stex-DunGacnT.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/lru-wBHae9DZ.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-DeVsmLP8.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useAsyncData-SP3ZJH4Y.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/cells-DQqazDuD.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/_baseFlatten-Fcj9_CzB.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/_flatRest-BUIHfcAF.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/hasIn-BaGBDzqj.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/config-DYGb7JVP.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/state-DnV5ei1o.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/reload-safe-BEuG5oPF.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/copy-DoSmp4Cr.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/copy-sq6ZEctG.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/copy-icon-DoMz3N7F.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/ErrorBoundary-B4d5ET6l.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/chevron-right-DhBKN7P7.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dropdown-menu-DxPuXOJ6.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/lazy-mount-v0sYPRtT.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/html-to-image-eqHUzR3C.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/download-DMkMBIOL.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/switch-K7d7X7IP.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/tabs-DL05ehq-.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/table-C3OYYCDi.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/chevron-left-Bt4RwxPa.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/eye-off-McXkW3zb.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/refresh-cw-BihnsYRY.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/tree-actions-N9nyBr7D.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/ellipsis-HzuwI-0E.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/external-link-BiPpzChy.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/package-Bh6oTnly.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/terminal-Bk8l_Y5Q.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/multi-map-Dyt-qqHB.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/datasource-B48drssO.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useRunCells-BbzXLP10.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/output-cell-ClpmVjE0.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/RenderHTML-CgQN1oIy.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/kbd-BY6yDCM9.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/error-entries-B8c__xW1.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/alert-D4hrJkEE.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useInstallPackage-BHn_rPvU.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/create-keyed-selector-hook-C2X-OjEi.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/state-NsGt2qCV.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/MarimoErrorOutput-BOOX-GG1.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/spinner-mSpDhQjr.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/en-US-RujG-7Y2.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/isValid-DtFn3E_4.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dates-DeaDa7cr.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useDateFormatter-QOV9Rbxo.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/micromark-factory-space-DpF9uukC.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/chunk-7TTQLYRW-CMusWEwW.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/LazyAnyLanguageCodeMirror-Bo1mivJY.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/markdown-renderer-DV8igiCJ.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/defaultLocale-CNPGWpMu.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/precisionRound-Bq_nmf5u.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/defaultLocale-D5bOh7g6.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/vega-loader.browser-rkCEl7-e.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/tooltip-BzaOYApT.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/react-icons.esm-Bk00LeT5.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/extends-CvVTau-c.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/objectWithoutPropertiesLoose-Do6ywDBO.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useIframeCapabilities-B98MuskG.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/error-banner-DcRIX3wr.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useDeepCompareMemoize-Dzg7Lr5A.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/utils-DfElfBpz.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/formats-Up4h7KCc.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/table-BlqJUGTJ.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/react-resizable-panels.browser.esm-CBPhkuD1.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useStateForKey-C9MNFTF1.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/JsonOutput-gZZMoNRT.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/file-headphone-Dw3n4EW9.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/semaphore-DDThflM1.js">
+    <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/cells-0PFKL3SH.css">
+    <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/markdown-renderer-DjIHoF9Z.css">
+    <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/JsonOutput-wjAPD6xX.css">
+    <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/index-rP4HkGp8.css">
+  <marimo-wasm hidden=""></marimo-wasm>
+    <script>
+        if (window.location.protocol === 'file:') {
+            alert('Warning: This file must be served by an HTTP server to function correctly.');
+        }
+    </script>
+    
+    <style>
+        #save-button {
+            display: none !important;
+        }
+        #filename-input {
+            display: none !important;
+        }
+    </style>
+    <style title='marimo-custom'>@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap");
+
+:root, .dark, .marimo {
+  --marimo-text-font: "IBM Plex Sans", sans-serif;
+  --marimo-heading-font: "IBM Plex Sans", sans-serif;
+  --background: #1f2226;
+  --foreground: #e6e8eb;
+  --primary: #38bdf8;
+  --primary-foreground: #15181b;
+  --border: #434a52;
+}
+body, #App, .marimo { background: #1f2226; color: #e6e8eb; }
+.problems { border-left: 4px solid #f5b041; background: #2a2e33; padding: 12px 18px; }
+.problems strong { color: #f5b041; }
+.problems ul { margin: 6px 0 0; padding-left: 20px; list-style: disc; }
+.ready { border-left: 4px solid #38bdf8; background: #2a2e33; padding: 12px 18px; }
+.ready strong { color: #38bdf8; }
+.codehilite, .codehilite pre, .codehilite span { color: #e6e8eb !important; }
+.codehilite .k, .codehilite .kn, .codehilite .kc, .codehilite .kd { color: #38bdf8 !important; }
+.codehilite .s1, .codehilite .s2, .codehilite .mi, .codehilite .mf { color: #f5b041 !important; }
+a.download {
+  display: block; width: fit-content; padding: 8px 18px; border-radius: 6px; font-weight: 600;
+  background: #38bdf8; color: #15181b !important; text-decoration: none !important;
+}
+a.download:hover { background: #7dd3fc; }
+.priors { border-left: 4px solid #38bdf8; padding: 4px 18px; font-size: 1.1rem; }
+a.back { color: #aab4be !important; text-decoration: none !important; }
+a.back:hover { color: #38bdf8 !important; }
+</style><style>
+  #dag-loading {
+    position: fixed; inset: 0; z-index: 9999; display: grid; place-content: center; justify-items: center;
+    gap: 10px; padding: 24px; text-align: center; background: #1f2226; color: #e6e8eb;
+    font-family: "IBM Plex Sans", sans-serif; animation: dag-appear .2s .5s backwards;
+  }
+  #dag-loading strong { font-size: 1.5rem; font-weight: 600; }
+  #dag-loading p { margin: 0; max-width: 30rem; color: #aab4be; line-height: 1.5; }
+  #dag-loading a { color: #38bdf8; }
+  #dag-loading .bar { width: 220px; height: 4px; margin-top: 10px; border-radius: 2px; overflow: hidden; background: #343a40; }
+  #dag-loading .bar::after {
+    content: ""; display: block; width: 40%; height: 100%; border-radius: 2px;
+    background: #38bdf8; animation: dag-slide 1.6s ease-in-out infinite alternate;
+  }
+  @keyframes dag-appear { from { opacity: 0; } }
+  @keyframes dag-slide { to { transform: translateX(150%); } }
+  @media (prefers-reduced-motion: reduce) { #dag-loading .bar::after { animation-duration: 6s; } }
+</style>
+<script>
+  (() => {
+    const box = document.createElement("div");
+    box.id = "dag-loading";
+    box.setAttribute("role", "status");
+    box.innerHTML = `<strong>Loading the DAG editor</strong>
+      <p>This can take up to a minute, because the app runs entirely in your browser.</p>
+      <div class="bar"></div>`;
+    document.documentElement.append(box);
+    const slow = setTimeout(() => {
+      box.querySelector("p").innerHTML = 'This is taking longer than usual. You can keep waiting, or <a href="">reload the page</a>.';
+    }, 90000);
+    const timer = setInterval(() => {
+      const ready = [...document.querySelectorAll("marimo-anywidget")]
+        .some((e) => e.shadowRoot?.querySelector(".react-flow__node"));
+      if (ready) { clearInterval(timer); clearTimeout(slow); box.remove(); }
+    }, 200);
+  })();
+</script>
+
+<script>if (self !== top) document.documentElement.classList.add("in-post");</script>
+<style>.in-post a.back { display: none; }</style>
+
+<script data-marimo="true">
+    Object.defineProperty(window, "__MARIMO_EXPORT_CONTEXT__", {
+        value: Object.freeze({
+            trusted: true,
+            notebookCode: "# /// script\n# requires-python = \"\u003E=3.13\"\n# dependencies = [\"anywidget\", \"marimo\", \"networkx==3.6.1\", \"pynodewidget==0.2.3\", \"canvas @ " + new URL("public/wheels/", document.baseURI).href + "canvas-0.0.0+marimo.2d12b8ceb803-py3-none-any.whl\", \"dag_text @ " + new URL("public/wheels/", document.baseURI).href + "dag_text-0.0.0+marimo.c53ff382a4ef-py3-none-any.whl\", \"export @ " + new URL("public/wheels/", document.baseURI).href + "export-0.0.0+marimo.3e4a87cff469-py3-none-any.whl\", \"priors @ " + new URL("public/wheels/", document.baseURI).href + "priors-0.0.0+marimo.2c7578a8eb99-py3-none-any.whl\"]\n# \n# [tool.marimo.display]\n# theme = \"dark\"\n# \n# [tool.marimo.export]\n# lock_kind = \"observed\"\n# ///\n\nimport marimo\n\n__generated_with = \"0.26.1\"\napp = marimo.App(\n    width=\"medium\",\n    app_title=\"DAG to MMM\",\n    css_file=\"app.css\",\n    html_head_file=\"loading.html\",\n)\n\n\n@app.cell\ndef _():\n    import html\n    from base64 import b64encode\n\n    import marimo as mo\n\n    from canvas import Canvas, read_dag, selected_box, standalone\n    from dag_text import DagText, ViewSwitch, from_text, place, to_text\n    from export import check, export\n    from priors import LIMITS, SURENESS, describe, describe_control, to_prior, with_defaults\n\n    return (\n        Canvas,\n        DagText,\n        LIMITS,\n        SURENESS,\n        ViewSwitch,\n        b64encode,\n        check,\n        describe,\n        describe_control,\n        export,\n        from_text,\n        html,\n        mo,\n        place,\n        read_dag,\n        selected_box,\n        standalone,\n        to_prior,\n        to_text,\n        with_defaults,\n    )\n\n\n@app.cell\ndef _(mo):\n    mo.md(\"\"\"\n    \u003Ca class=\"back\" href=\"https://johannbouwer.github.io/\" target=\"_self\"\u003E\u2190 Johann Bouwer\u003C/a\u003E\n\n    # Draw your marketing DAG\n\n    Add boxes from the left and name each one after its column in your data.\n    Drag from the dot on a box's right edge to the dot on another box's left edge.\n    To delete, click an arrow or box and press Backspace.\n    Click the title of a channel or control to set its priors.\n    \"\"\")\n\n\n@app.cell\ndef _(mo):\n    get_dag, set_dag = mo.state({\n        \"boxes\": {\n            \"yearly seasonality\": (\"seasonality\", 0, 150),\n            \"meta\": (\"channel\", 300, 40),\n            \"tv\": (\"channel\", 300, 260),\n            \"brand\": (\"mediator\", 600, -60),\n            \"price\": (\"control\", 600, 330),\n            \"sales\": (\"sales\", 900, 110),\n        },\n        \"arrows\": [\n            (\"yearly seasonality\", \"sales\"),\n            (\"meta\", \"brand\"), (\"meta\", \"sales\"), (\"brand\", \"sales\"),\n            (\"tv\", \"sales\"), (\"price\", \"sales\"),\n        ],\n        \"waves\": 2,\n    })\n    return get_dag, set_dag\n\n\n@app.cell\ndef _(Canvas, get_dag, mo):\n    canvas = mo.ui.anywidget(Canvas(height=\"520px\", **get_dag()))\n    canvas\n    return (canvas,)\n\n\n@app.cell\ndef _(mo):\n    saved_priors = {}\n    get_priors, set_priors = mo.state({})\n    get_selected, set_selected = mo.state(None)\n    return get_priors, get_selected, saved_priors, set_priors, set_selected\n\n\n@app.cell\ndef _(canvas, get_selected, selected_box, set_selected):\n    _selected = selected_box(canvas.value)\n    if _selected != get_selected():\n        set_selected(_selected)\n\n\n@app.cell\ndef _(\n    LIMITS,\n    SURENESS,\n    get_selected,\n    html,\n    mo,\n    saved_priors,\n    set_priors,\n    with_defaults,\n):\n    selected = get_selected()\n    prior_form = mo.ui.dictionary({})\n    _view = None\n    if selected:\n        _key, _name, _kind, _direct, _target = selected\n        _now = with_defaults(saved_priors.get(_key, {}))\n\n        def _save(value):\n            saved_priors[_key] = {**saved_priors.get(_key, {}), **value}\n            set_priors(dict(saved_priors))\n\n        _title = mo.Html(f'\u003Cdiv class=\"priors\"\u003E\u003Cstrong\u003EPriors for {html.escape(_name)}\u003C/strong\u003E\u003C/div\u003E')\n        if _kind == \"control\":\n            prior_form = mo.ui.dictionary(\n                {\n                    \"effect\": mo.ui.number(*LIMITS[\"effect\"], step=0.01, value=_now[\"effect\"], label=f\"Expected effect of a 1-unit increase, in % of your highest {_target}\"),\n                    \"effect_spread\": mo.ui.number(*LIMITS[\"effect_spread\"], step=0.01, value=_now[\"effect_spread\"], label=\"Give or take, in % (one standard deviation)\"),\n                },\n                on_change=_save,\n            )\n            _view = mo.vstack([_title, prior_form[\"effect\"], prior_form[\"effect_spread\"]])\n        else:\n            _fields = {\n                \"carryover\": mo.ui.number(*LIMITS[\"carryover\"], step=0.05, value=_now[\"carryover\"], label=\"Carry-over: share lasting into the next period (0.05-0.9)\"),\n                \"carryover_sure\": mo.ui.dropdown(list(SURENESS), value=_now[\"carryover_sure\"], label=\"How sure are you?\"),\n                \"saturation\": mo.ui.number(*LIMITS[\"saturation\"], step=0.5, value=_now[\"saturation\"], label=\"Saturation: higher means extra spend stops helping sooner (0.5-8)\"),\n                \"saturation_sure\": mo.ui.dropdown(list(SURENESS), value=_now[\"saturation_sure\"], label=\"How sure are you?\"),\n            }\n            if _direct:\n                _fields[\"strength\"] = mo.ui.number(*LIMITS[\"strength\"], step=0.05, value=_now[\"strength\"], label=\"Strength: how large the direct effect could be (0.05-3)\")\n            prior_form = mo.ui.dictionary(_fields, on_change=_save)\n            _strength = (\n                prior_form[\"strength\"] if _direct\n                else mo.md(f\"Strength is fixed near zero, because this channel has no arrow to {_target}.\")\n            )\n            _view = mo.vstack([\n                _title,\n                _strength,\n                mo.hstack([prior_form[\"carryover\"], prior_form[\"carryover_sure\"]], justify=\"start\", gap=2),\n                mo.hstack([prior_form[\"saturation\"], prior_form[\"saturation_sure\"]], justify=\"start\", gap=2),\n            ])\n    _view\n    return prior_form, selected\n\n\n@app.cell\ndef _(describe, describe_control, mo, prior_form, selected):\n    _text = None\n    if selected and selected[2] == \"control\":\n        _text = mo.md(describe_control(prior_form.value, selected[1], selected[4]))\n    elif selected:\n        _text = mo.md(describe(prior_form.value, selected[3], selected[4]))\n    _text\n\n\n@app.cell\ndef _():\n    mediator_source = 'import numpy as np\\nimport pymc.dims as pmd\\nfrom pymc_marketing.mmm.additive_effect import (\\n    IncrementalitySpec,\\n    MediatorSpec,\\n    MuEffect,\\n)\\n\\n\\nclass Mediator(MuEffect):\\n    prefix: str\\n    parents: list[str]\\n    observed: list[float]\\n\\n    def create_data(self, mmm):\\n        pmd.Data(f\"{self.prefix}_observed\", np.array(self.observed), dims=(\"date\",))\\n\\n    def create_effect(self, mmm):\\n        p = self.prefix\\n        level = pmd.HalfNormal(f\"{p}_base\", sigma=1)\\n        for parent in self.parents:\\n            i = mmm.channel_columns.index(parent)\\n            weight = pmd.HalfNormal(f\"{parent}_to_{p}\", sigma=1)\\n            level = level + weight * mmm.channel_data_scaled.isel(channel=i)\\n        level = pmd.Deterministic(f\"{p}_level\", level)\\n        noise = pmd.HalfNormal(f\"{p}_sigma\", sigma=0.3)\\n        pmd.Normal(\\n            f\"{p}_likelihood\",\\n            mu=level,\\n            sigma=noise,\\n            observed=mmm.model[f\"{p}_observed\"],\\n        )\\n        to_sales = pmd.HalfNormal(f\"{p}_to_sales\", sigma=1)\\n        return pmd.Deterministic(f\"{p}_effect_contribution\", to_sales * level)\\n\\n    def set_data(self, mmm, model, X):\\n        pass\\n\\n    def incrementality_spec(self):\\n        node = MediatorSpec(name=self.prefix, variable=f\"{self.prefix}_level\")\\n        return IncrementalitySpec(role=\"mediator\", mediators=(node,))\\n'\n    return (mediator_source,)\n\n\n@app.cell\ndef _(DagText, mo):\n    text_panel = mo.ui.anywidget(DagText())\n    last_sent = {\"n\": 0}\n    return last_sent, text_panel\n\n\n@app.cell\ndef _(\n    canvas,\n    from_text,\n    last_sent,\n    place,\n    saved_priors,\n    set_dag,\n    set_priors,\n    text_panel,\n):\n    _sent = text_panel.value[\"sent\"]\n    if _sent[\"n\"] != last_sent[\"n\"]:\n        last_sent[\"n\"] = _sent[\"n\"]\n        _kinds, _arrows, _waves, _priors, _problems = from_text(_sent[\"text\"])\n        text_panel.widget.problems = _problems\n        if not _problems:\n            saved_priors.clear()\n            saved_priors.update(_priors)\n            set_priors(dict(saved_priors))\n            set_dag({\"boxes\": place(_kinds, canvas.value), \"arrows\": _arrows, \"waves\": _waves})\n            text_panel.widget.loaded += 1\n\n\n@app.cell\ndef _(\n    canvas,\n    check,\n    export,\n    get_priors,\n    read_dag,\n    text_panel,\n    to_prior,\n    to_text,\n):\n    kinds, _arrows, _problems, _waves, _names = read_dag(canvas.value)\n    _saved = {_names[k]: v for k, v in get_priors().items() if k in _names}\n    _text = to_text(kinds, _arrows, _waves, _saved)\n    if _text != text_panel.widget.text:\n        text_panel.widget.text = _text\n        text_panel.widget.problems = []\n    problems = _problems + check(kinds, _arrows)\n    code = None if problems else export(kinds, _arrows, _waves, {n: to_prior(v) for n, v in _saved.items()})\n    return code, kinds, problems\n\n\n@app.cell\ndef _(html, mo, problems):\n    _items = \"\".join(f\"\u003Cli\u003E{html.escape(p)}\u003C/li\u003E\" for p in problems)\n    mo.Html(\n        f'\u003Cdiv class=\"problems\"\u003E\u003Cstrong\u003ETo fix\u003C/strong\u003E\u003Cul\u003E{_items}\u003C/ul\u003E\u003C/div\u003E' if problems\n        else '\u003Cdiv class=\"ready\"\u003E\u003Cstrong\u003EYour DAG works.\u003C/strong\u003E The download adds data loading and any Mediator class it needs.\u003C/div\u003E'\n    )\n\n\n@app.cell\ndef _(ViewSwitch, mo):\n    view_switch = mo.ui.anywidget(ViewSwitch())\n    view_switch\n    return (view_switch,)\n\n\n@app.cell\ndef _(b64encode, code, kinds, mediator_source, mo, standalone, view_switch):\n    _view = None\n    if view_switch.value[\"view\"] == \"Model code\":\n        if code:\n            _file = b64encode(standalone(code, kinds, mediator_source).encode()).decode()\n            _view = mo.vstack([\n                mo.Html(f'\u003Ca class=\"download\" download=\"mmm.py\" href=\"data:text/x-python;base64,{_file}\"\u003EDownload mmm.py\u003C/a\u003E'),\n                mo.md(f\"```python\\n{code}\\n```\"),\n            ])\n        else:\n            _view = mo.md(\"The code appears here once the points above are fixed.\")\n    _view\n\n\n@app.cell\ndef _(text_panel, view_switch):\n    text_panel if view_switch.value[\"view\"] == \"DAG as text\" else None\n\n\nif __name__ == \"__main__\":\n    app.run()\n",
+        }),
+        writable: false,
+        configurable: false,
+    });
+</script>
+<marimo-code hidden="">%23%20%2F%2F%2F%20script%0A%23%20requires-python%20%3D%20%22%3E%3D3.13%22%0A%23%20dependencies%20%3D%20%5B%22anywidget%22%2C%20%22marimo%22%2C%20%22networkx%3D%3D3.6.1%22%2C%20%22pynodewidget%3D%3D0.2.3%22%2C%20%22canvas%20%40%20..%2Fpublic%2Fwheels%2Fcanvas-0.0.0%2Bmarimo.2d12b8ceb803-py3-none-any.whl%22%2C%20%22dag_text%20%40%20..%2Fpublic%2Fwheels%2Fdag_text-0.0.0%2Bmarimo.c53ff382a4ef-py3-none-any.whl%22%2C%20%22export%20%40%20..%2Fpublic%2Fwheels%2Fexport-0.0.0%2Bmarimo.3e4a87cff469-py3-none-any.whl%22%2C%20%22priors%20%40%20..%2Fpublic%2Fwheels%2Fpriors-0.0.0%2Bmarimo.2c7578a8eb99-py3-none-any.whl%22%5D%0A%23%20%0A%23%20%5Btool.marimo.display%5D%0A%23%20theme%20%3D%20%22dark%22%0A%23%20%0A%23%20%5Btool.marimo.export%5D%0A%23%20lock_kind%20%3D%20%22observed%22%0A%23%20%2F%2F%2F%0A%0Aimport%20marimo%0A%0A__generated_with%20%3D%20%220.26.1%22%0Aapp%20%3D%20marimo.App(%0A%20%20%20%20width%3D%22medium%22%2C%0A%20%20%20%20app_title%3D%22DAG%20to%20MMM%22%2C%0A%20%20%20%20css_file%3D%22app.css%22%2C%0A%20%20%20%20html_head_file%3D%22loading.html%22%2C%0A)%0A%0A%0A%40app.cell%0Adef%20_()%3A%0A%20%20%20%20import%20html%0A%20%20%20%20from%20base64%20import%20b64encode%0A%0A%20%20%20%20import%20marimo%20as%20mo%0A%0A%20%20%20%20from%20canvas%20import%20Canvas%2C%20read_dag%2C%20selected_box%2C%20standalone%0A%20%20%20%20from%20dag_text%20import%20DagText%2C%20ViewSwitch%2C%20from_text%2C%20place%2C%20to_text%0A%20%20%20%20from%20export%20import%20check%2C%20export%0A%20%20%20%20from%20priors%20import%20LIMITS%2C%20SURENESS%2C%20describe%2C%20describe_control%2C%20to_prior%2C%20with_defaults%0A%0A%20%20%20%20return%20(%0A%20%20%20%20%20%20%20%20Canvas%2C%0A%20%20%20%20%20%20%20%20DagText%2C%0A%20%20%20%20%20%20%20%20LIMITS%2C%0A%20%20%20%20%20%20%20%20SURENESS%2C%0A%20%20%20%20%20%20%20%20ViewSwitch%2C%0A%20%20%20%20%20%20%20%20b64encode%2C%0A%20%20%20%20%20%20%20%20check%2C%0A%20%20%20%20%20%20%20%20describe%2C%0A%20%20%20%20%20%20%20%20describe_control%2C%0A%20%20%20%20%20%20%20%20export%2C%0A%20%20%20%20%20%20%20%20from_text%2C%0A%20%20%20%20%20%20%20%20html%2C%0A%20%20%20%20%20%20%20%20mo%2C%0A%20%20%20%20%20%20%20%20place%2C%0A%20%20%20%20%20%20%20%20read_dag%2C%0A%20%20%20%20%20%20%20%20selected_box%2C%0A%20%20%20%20%20%20%20%20standalone%2C%0A%20%20%20%20%20%20%20%20to_prior%2C%0A%20%20%20%20%20%20%20%20to_text%2C%0A%20%20%20%20%20%20%20%20with_defaults%2C%0A%20%20%20%20)%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(%22%22%22%0A%20%20%20%20%3Ca%20class%3D%22back%22%20href%3D%22https%3A%2F%2Fjohannbouwer.github.io%2F%22%20target%3D%22_self%22%3E%E2%86%90%20Johann%20Bouwer%3C%2Fa%3E%0A%0A%20%20%20%20%23%20Draw%20your%20marketing%20DAG%0A%0A%20%20%20%20Add%20boxes%20from%20the%20left%20and%20name%20each%20one%20after%20its%20column%20in%20your%20data.%0A%20%20%20%20Drag%20from%20the%20dot%20on%20a%20box's%20right%20edge%20to%20the%20dot%20on%20another%20box's%20left%20edge.%0A%20%20%20%20To%20delete%2C%20click%20an%20arrow%20or%20box%20and%20press%20Backspace.%0A%20%20%20%20Click%20the%20title%20of%20a%20channel%20or%20control%20to%20set%20its%20priors.%0A%20%20%20%20%22%22%22)%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20get_dag%2C%20set_dag%20%3D%20mo.state(%7B%0A%20%20%20%20%20%20%20%20%22boxes%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22yearly%20seasonality%22%3A%20(%22seasonality%22%2C%200%2C%20150)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22meta%22%3A%20(%22channel%22%2C%20300%2C%2040)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22tv%22%3A%20(%22channel%22%2C%20300%2C%20260)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22brand%22%3A%20(%22mediator%22%2C%20600%2C%20-60)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22price%22%3A%20(%22control%22%2C%20600%2C%20330)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22sales%22%3A%20(%22sales%22%2C%20900%2C%20110)%2C%0A%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%22arrows%22%3A%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20(%22yearly%20seasonality%22%2C%20%22sales%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20(%22meta%22%2C%20%22brand%22)%2C%20(%22meta%22%2C%20%22sales%22)%2C%20(%22brand%22%2C%20%22sales%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20(%22tv%22%2C%20%22sales%22)%2C%20(%22price%22%2C%20%22sales%22)%2C%0A%20%20%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%20%20%22waves%22%3A%202%2C%0A%20%20%20%20%7D)%0A%20%20%20%20return%20get_dag%2C%20set_dag%0A%0A%0A%40app.cell%0Adef%20_(Canvas%2C%20get_dag%2C%20mo)%3A%0A%20%20%20%20canvas%20%3D%20mo.ui.anywidget(Canvas(height%3D%22520px%22%2C%20**get_dag()))%0A%20%20%20%20canvas%0A%20%20%20%20return%20(canvas%2C)%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20saved_priors%20%3D%20%7B%7D%0A%20%20%20%20get_priors%2C%20set_priors%20%3D%20mo.state(%7B%7D)%0A%20%20%20%20get_selected%2C%20set_selected%20%3D%20mo.state(None)%0A%20%20%20%20return%20get_priors%2C%20get_selected%2C%20saved_priors%2C%20set_priors%2C%20set_selected%0A%0A%0A%40app.cell%0Adef%20_(canvas%2C%20get_selected%2C%20selected_box%2C%20set_selected)%3A%0A%20%20%20%20_selected%20%3D%20selected_box(canvas.value)%0A%20%20%20%20if%20_selected%20!%3D%20get_selected()%3A%0A%20%20%20%20%20%20%20%20set_selected(_selected)%0A%0A%0A%40app.cell%0Adef%20_(%0A%20%20%20%20LIMITS%2C%0A%20%20%20%20SURENESS%2C%0A%20%20%20%20get_selected%2C%0A%20%20%20%20html%2C%0A%20%20%20%20mo%2C%0A%20%20%20%20saved_priors%2C%0A%20%20%20%20set_priors%2C%0A%20%20%20%20with_defaults%2C%0A)%3A%0A%20%20%20%20selected%20%3D%20get_selected()%0A%20%20%20%20prior_form%20%3D%20mo.ui.dictionary(%7B%7D)%0A%20%20%20%20_view%20%3D%20None%0A%20%20%20%20if%20selected%3A%0A%20%20%20%20%20%20%20%20_key%2C%20_name%2C%20_kind%2C%20_direct%2C%20_target%20%3D%20selected%0A%20%20%20%20%20%20%20%20_now%20%3D%20with_defaults(saved_priors.get(_key%2C%20%7B%7D))%0A%0A%20%20%20%20%20%20%20%20def%20_save(value)%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20saved_priors%5B_key%5D%20%3D%20%7B**saved_priors.get(_key%2C%20%7B%7D)%2C%20**value%7D%0A%20%20%20%20%20%20%20%20%20%20%20%20set_priors(dict(saved_priors))%0A%0A%20%20%20%20%20%20%20%20_title%20%3D%20mo.Html(f'%3Cdiv%20class%3D%22priors%22%3E%3Cstrong%3EPriors%20for%20%7Bhtml.escape(_name)%7D%3C%2Fstrong%3E%3C%2Fdiv%3E')%0A%20%20%20%20%20%20%20%20if%20_kind%20%3D%3D%20%22control%22%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20prior_form%20%3D%20mo.ui.dictionary(%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22effect%22%3A%20mo.ui.number(*LIMITS%5B%22effect%22%5D%2C%20step%3D0.01%2C%20value%3D_now%5B%22effect%22%5D%2C%20label%3Df%22Expected%20effect%20of%20a%201-unit%20increase%2C%20in%20%25%20of%20your%20highest%20%7B_target%7D%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22effect_spread%22%3A%20mo.ui.number(*LIMITS%5B%22effect_spread%22%5D%2C%20step%3D0.01%2C%20value%3D_now%5B%22effect_spread%22%5D%2C%20label%3D%22Give%20or%20take%2C%20in%20%25%20(one%20standard%20deviation)%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20on_change%3D_save%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20)%0A%20%20%20%20%20%20%20%20%20%20%20%20_view%20%3D%20mo.vstack(%5B_title%2C%20prior_form%5B%22effect%22%5D%2C%20prior_form%5B%22effect_spread%22%5D%5D)%0A%20%20%20%20%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20_fields%20%3D%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22carryover%22%3A%20mo.ui.number(*LIMITS%5B%22carryover%22%5D%2C%20step%3D0.05%2C%20value%3D_now%5B%22carryover%22%5D%2C%20label%3D%22Carry-over%3A%20share%20lasting%20into%20the%20next%20period%20(0.05-0.9)%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22carryover_sure%22%3A%20mo.ui.dropdown(list(SURENESS)%2C%20value%3D_now%5B%22carryover_sure%22%5D%2C%20label%3D%22How%20sure%20are%20you%3F%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22saturation%22%3A%20mo.ui.number(*LIMITS%5B%22saturation%22%5D%2C%20step%3D0.5%2C%20value%3D_now%5B%22saturation%22%5D%2C%20label%3D%22Saturation%3A%20higher%20means%20extra%20spend%20stops%20helping%20sooner%20(0.5-8)%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22saturation_sure%22%3A%20mo.ui.dropdown(list(SURENESS)%2C%20value%3D_now%5B%22saturation_sure%22%5D%2C%20label%3D%22How%20sure%20are%20you%3F%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20_direct%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20_fields%5B%22strength%22%5D%20%3D%20mo.ui.number(*LIMITS%5B%22strength%22%5D%2C%20step%3D0.05%2C%20value%3D_now%5B%22strength%22%5D%2C%20label%3D%22Strength%3A%20how%20large%20the%20direct%20effect%20could%20be%20(0.05-3)%22)%0A%20%20%20%20%20%20%20%20%20%20%20%20prior_form%20%3D%20mo.ui.dictionary(_fields%2C%20on_change%3D_save)%0A%20%20%20%20%20%20%20%20%20%20%20%20_strength%20%3D%20(%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20prior_form%5B%22strength%22%5D%20if%20_direct%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20else%20mo.md(f%22Strength%20is%20fixed%20near%20zero%2C%20because%20this%20channel%20has%20no%20arrow%20to%20%7B_target%7D.%22)%0A%20%20%20%20%20%20%20%20%20%20%20%20)%0A%20%20%20%20%20%20%20%20%20%20%20%20_view%20%3D%20mo.vstack(%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20_title%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20_strength%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20mo.hstack(%5Bprior_form%5B%22carryover%22%5D%2C%20prior_form%5B%22carryover_sure%22%5D%5D%2C%20justify%3D%22start%22%2C%20gap%3D2)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20mo.hstack(%5Bprior_form%5B%22saturation%22%5D%2C%20prior_form%5B%22saturation_sure%22%5D%5D%2C%20justify%3D%22start%22%2C%20gap%3D2)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%5D)%0A%20%20%20%20_view%0A%20%20%20%20return%20prior_form%2C%20selected%0A%0A%0A%40app.cell%0Adef%20_(describe%2C%20describe_control%2C%20mo%2C%20prior_form%2C%20selected)%3A%0A%20%20%20%20_text%20%3D%20None%0A%20%20%20%20if%20selected%20and%20selected%5B2%5D%20%3D%3D%20%22control%22%3A%0A%20%20%20%20%20%20%20%20_text%20%3D%20mo.md(describe_control(prior_form.value%2C%20selected%5B1%5D%2C%20selected%5B4%5D))%0A%20%20%20%20elif%20selected%3A%0A%20%20%20%20%20%20%20%20_text%20%3D%20mo.md(describe(prior_form.value%2C%20selected%5B3%5D%2C%20selected%5B4%5D))%0A%20%20%20%20_text%0A%0A%0A%40app.cell%0Adef%20_()%3A%0A%20%20%20%20mediator_source%20%3D%20'import%20numpy%20as%20np%5Cnimport%20pymc.dims%20as%20pmd%5Cnfrom%20pymc_marketing.mmm.additive_effect%20import%20(%5Cn%20%20%20%20IncrementalitySpec%2C%5Cn%20%20%20%20MediatorSpec%2C%5Cn%20%20%20%20MuEffect%2C%5Cn)%5Cn%5Cn%5Cnclass%20Mediator(MuEffect)%3A%5Cn%20%20%20%20prefix%3A%20str%5Cn%20%20%20%20parents%3A%20list%5Bstr%5D%5Cn%20%20%20%20observed%3A%20list%5Bfloat%5D%5Cn%5Cn%20%20%20%20def%20create_data(self%2C%20mmm)%3A%5Cn%20%20%20%20%20%20%20%20pmd.Data(f%22%7Bself.prefix%7D_observed%22%2C%20np.array(self.observed)%2C%20dims%3D(%22date%22%2C))%5Cn%5Cn%20%20%20%20def%20create_effect(self%2C%20mmm)%3A%5Cn%20%20%20%20%20%20%20%20p%20%3D%20self.prefix%5Cn%20%20%20%20%20%20%20%20level%20%3D%20pmd.HalfNormal(f%22%7Bp%7D_base%22%2C%20sigma%3D1)%5Cn%20%20%20%20%20%20%20%20for%20parent%20in%20self.parents%3A%5Cn%20%20%20%20%20%20%20%20%20%20%20%20i%20%3D%20mmm.channel_columns.index(parent)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20weight%20%3D%20pmd.HalfNormal(f%22%7Bparent%7D_to_%7Bp%7D%22%2C%20sigma%3D1)%5Cn%20%20%20%20%20%20%20%20%20%20%20%20level%20%3D%20level%20%2B%20weight%20*%20mmm.channel_data_scaled.isel(channel%3Di)%5Cn%20%20%20%20%20%20%20%20level%20%3D%20pmd.Deterministic(f%22%7Bp%7D_level%22%2C%20level)%5Cn%20%20%20%20%20%20%20%20noise%20%3D%20pmd.HalfNormal(f%22%7Bp%7D_sigma%22%2C%20sigma%3D0.3)%5Cn%20%20%20%20%20%20%20%20pmd.Normal(%5Cn%20%20%20%20%20%20%20%20%20%20%20%20f%22%7Bp%7D_likelihood%22%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20mu%3Dlevel%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20sigma%3Dnoise%2C%5Cn%20%20%20%20%20%20%20%20%20%20%20%20observed%3Dmmm.model%5Bf%22%7Bp%7D_observed%22%5D%2C%5Cn%20%20%20%20%20%20%20%20)%5Cn%20%20%20%20%20%20%20%20to_sales%20%3D%20pmd.HalfNormal(f%22%7Bp%7D_to_sales%22%2C%20sigma%3D1)%5Cn%20%20%20%20%20%20%20%20return%20pmd.Deterministic(f%22%7Bp%7D_effect_contribution%22%2C%20to_sales%20*%20level)%5Cn%5Cn%20%20%20%20def%20set_data(self%2C%20mmm%2C%20model%2C%20X)%3A%5Cn%20%20%20%20%20%20%20%20pass%5Cn%5Cn%20%20%20%20def%20incrementality_spec(self)%3A%5Cn%20%20%20%20%20%20%20%20node%20%3D%20MediatorSpec(name%3Dself.prefix%2C%20variable%3Df%22%7Bself.prefix%7D_level%22)%5Cn%20%20%20%20%20%20%20%20return%20IncrementalitySpec(role%3D%22mediator%22%2C%20mediators%3D(node%2C))%5Cn'%0A%20%20%20%20return%20(mediator_source%2C)%0A%0A%0A%40app.cell%0Adef%20_(DagText%2C%20mo)%3A%0A%20%20%20%20text_panel%20%3D%20mo.ui.anywidget(DagText())%0A%20%20%20%20last_sent%20%3D%20%7B%22n%22%3A%200%7D%0A%20%20%20%20return%20last_sent%2C%20text_panel%0A%0A%0A%40app.cell%0Adef%20_(%0A%20%20%20%20canvas%2C%0A%20%20%20%20from_text%2C%0A%20%20%20%20last_sent%2C%0A%20%20%20%20place%2C%0A%20%20%20%20saved_priors%2C%0A%20%20%20%20set_dag%2C%0A%20%20%20%20set_priors%2C%0A%20%20%20%20text_panel%2C%0A)%3A%0A%20%20%20%20_sent%20%3D%20text_panel.value%5B%22sent%22%5D%0A%20%20%20%20if%20_sent%5B%22n%22%5D%20!%3D%20last_sent%5B%22n%22%5D%3A%0A%20%20%20%20%20%20%20%20last_sent%5B%22n%22%5D%20%3D%20_sent%5B%22n%22%5D%0A%20%20%20%20%20%20%20%20_kinds%2C%20_arrows%2C%20_waves%2C%20_priors%2C%20_problems%20%3D%20from_text(_sent%5B%22text%22%5D)%0A%20%20%20%20%20%20%20%20text_panel.widget.problems%20%3D%20_problems%0A%20%20%20%20%20%20%20%20if%20not%20_problems%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20saved_priors.clear()%0A%20%20%20%20%20%20%20%20%20%20%20%20saved_priors.update(_priors)%0A%20%20%20%20%20%20%20%20%20%20%20%20set_priors(dict(saved_priors))%0A%20%20%20%20%20%20%20%20%20%20%20%20set_dag(%7B%22boxes%22%3A%20place(_kinds%2C%20canvas.value)%2C%20%22arrows%22%3A%20_arrows%2C%20%22waves%22%3A%20_waves%7D)%0A%20%20%20%20%20%20%20%20%20%20%20%20text_panel.widget.loaded%20%2B%3D%201%0A%0A%0A%40app.cell%0Adef%20_(%0A%20%20%20%20canvas%2C%0A%20%20%20%20check%2C%0A%20%20%20%20export%2C%0A%20%20%20%20get_priors%2C%0A%20%20%20%20read_dag%2C%0A%20%20%20%20text_panel%2C%0A%20%20%20%20to_prior%2C%0A%20%20%20%20to_text%2C%0A)%3A%0A%20%20%20%20kinds%2C%20_arrows%2C%20_problems%2C%20_waves%2C%20_names%20%3D%20read_dag(canvas.value)%0A%20%20%20%20_saved%20%3D%20%7B_names%5Bk%5D%3A%20v%20for%20k%2C%20v%20in%20get_priors().items()%20if%20k%20in%20_names%7D%0A%20%20%20%20_text%20%3D%20to_text(kinds%2C%20_arrows%2C%20_waves%2C%20_saved)%0A%20%20%20%20if%20_text%20!%3D%20text_panel.widget.text%3A%0A%20%20%20%20%20%20%20%20text_panel.widget.text%20%3D%20_text%0A%20%20%20%20%20%20%20%20text_panel.widget.problems%20%3D%20%5B%5D%0A%20%20%20%20problems%20%3D%20_problems%20%2B%20check(kinds%2C%20_arrows)%0A%20%20%20%20code%20%3D%20None%20if%20problems%20else%20export(kinds%2C%20_arrows%2C%20_waves%2C%20%7Bn%3A%20to_prior(v)%20for%20n%2C%20v%20in%20_saved.items()%7D)%0A%20%20%20%20return%20code%2C%20kinds%2C%20problems%0A%0A%0A%40app.cell%0Adef%20_(html%2C%20mo%2C%20problems)%3A%0A%20%20%20%20_items%20%3D%20%22%22.join(f%22%3Cli%3E%7Bhtml.escape(p)%7D%3C%2Fli%3E%22%20for%20p%20in%20problems)%0A%20%20%20%20mo.Html(%0A%20%20%20%20%20%20%20%20f'%3Cdiv%20class%3D%22problems%22%3E%3Cstrong%3ETo%20fix%3C%2Fstrong%3E%3Cul%3E%7B_items%7D%3C%2Ful%3E%3C%2Fdiv%3E'%20if%20problems%0A%20%20%20%20%20%20%20%20else%20'%3Cdiv%20class%3D%22ready%22%3E%3Cstrong%3EYour%20DAG%20works.%3C%2Fstrong%3E%20The%20download%20adds%20data%20loading%20and%20any%20Mediator%20class%20it%20needs.%3C%2Fdiv%3E'%0A%20%20%20%20)%0A%0A%0A%40app.cell%0Adef%20_(ViewSwitch%2C%20mo)%3A%0A%20%20%20%20view_switch%20%3D%20mo.ui.anywidget(ViewSwitch())%0A%20%20%20%20view_switch%0A%20%20%20%20return%20(view_switch%2C)%0A%0A%0A%40app.cell%0Adef%20_(b64encode%2C%20code%2C%20kinds%2C%20mediator_source%2C%20mo%2C%20standalone%2C%20view_switch)%3A%0A%20%20%20%20_view%20%3D%20None%0A%20%20%20%20if%20view_switch.value%5B%22view%22%5D%20%3D%3D%20%22Model%20code%22%3A%0A%20%20%20%20%20%20%20%20if%20code%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20_file%20%3D%20b64encode(standalone(code%2C%20kinds%2C%20mediator_source).encode()).decode()%0A%20%20%20%20%20%20%20%20%20%20%20%20_view%20%3D%20mo.vstack(%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20mo.Html(f'%3Ca%20class%3D%22download%22%20download%3D%22mmm.py%22%20href%3D%22data%3Atext%2Fx-python%3Bbase64%2C%7B_file%7D%22%3EDownload%20mmm.py%3C%2Fa%3E')%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20mo.md(f%22%60%60%60python%5Cn%7Bcode%7D%5Cn%60%60%60%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%5D)%0A%20%20%20%20%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20_view%20%3D%20mo.md(%22The%20code%20appears%20here%20once%20the%20points%20above%20are%20fixed.%22)%0A%20%20%20%20_view%0A%0A%0A%40app.cell%0Adef%20_(text_panel%2C%20view_switch)%3A%0A%20%20%20%20text_panel%20if%20view_switch.value%5B%22view%22%5D%20%3D%3D%20%22DAG%20as%20text%22%20else%20None%0A%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20app.run()%0A</marimo-code>
+<script>
+  for (const code of document.querySelectorAll("marimo-code"))
+    code.textContent = code.textContent.replaceAll("..%2Fpublic%2Fwheels%2F", encodeURIComponent(new URL("public/wheels/", document.baseURI).href));
+</script></head>
+  <body>
+    <div id="root"></div>
+    <script data-marimo="true">
+      Object.defineProperty(window, "__MARIMO_MOUNT_CONFIG__", {
+        value: Object.freeze({
+            "filename": "notebook.py",
+            "cwd": "",
+            "lspWorkspace": null,
+            "mode": "read",
+            "version": "0.26.1",
+            "serverToken": "unused",
+            "config": {"cache": {"loader": "lazy", "store": null, "verification": "off"}, "datasources": {}, "diagnostics": {"sql_linter": true}, "display": {"cell_output": "below", "code_editor_font_size": 14, "code_lens": true, "dataframes": "rich", "default_table_max_columns": 50, "default_table_page_size": 10, "default_width": "full", "reference_highlighting": true, "theme": "dark"}, "experimental": {"debugger": false, "execution_type": "relaxed", "isolate_apps": false, "line_timing": false}, "file_browser": null, "formatting": {"infer_types": "off", "line_length": 79}, "keymap": {"overrides": {}, "preset": "default"}, "language_servers": {"pylsp": {"enable_flake8": false, "enable_mypy": true, "enable_pydocstyle": false, "enable_pyflakes": false, "enable_pylint": false, "enable_ruff": true, "enabled": false}}, "lint": {"ignore": [], "select": []}, "package_management": {"manager": "uv"}, "runtime": {"auto_instantiate": false, "auto_reload": "off", "cache_cells": false, "default_auto_download": [], "default_csv_encoding": "utf-8", "default_sql_output": "auto", "on_cell_change": "autorun", "output_max_bytes": 8000000, "pin_modules": true, "pythonpath": [], "reactive_tests": true, "serve_cached_sessions_in_apps": false, "show_tracebacks": false, "std_stream_max_bytes": 1000000, "watcher_on_save": "lazy"}, "save": {"autosave": "off", "autosave_delay": 1000, "format_on_save": false}, "server": {"allow_origins": [], "base_url": "", "browser": "default", "disable_file_downloads": false, "follow_symlink": false, "headless": false, "host": "127.0.0.1", "include_code": false, "port": null, "proxy": null, "redirect_console_to_browser": false, "session_cookie_partitioned": false, "session_cookie_secure": false, "session_secret": null, "skew_protection": true, "skip_update_check": false, "timeout": null, "token_password": null, "token_password_file": null, "watch": false}, "sharing": null, "signing": {"private_key_path": null, "trusted_signers": {}}, "snippets": {"custom_paths": [], "include_default_snippets": true}, "venv": {"path": null, "writable": false}},
+            "configOverrides": {},
+            "appConfig": {"app_title": "DAG to MMM", "css_file": "app.css", "html_head_file": "loading.html", "sql_output": "auto", "width": "medium"},
+            "layout": null,
+            "view": {"showAppCode": false},
+            "notebook": null,
+            "session": null,
+            "runtimeConfig": null,
+            "pairConfig": {"command": "uvx marimo@latest", "hostEnabled": false, "templates": {"notebook": "Notebook: {notebook} (use --notebook for execution)\n", "prompt": "Pair with me on this running marimo notebook.\n\nURL: {url}\n{notebook}{session}\nRun `{command} pair --help` first.\nUse `{command}` for all marimo commands.{authentication}", "session": "Session: {session}\n", "token": "\n\nFor explicit server authentication, set `export MARIMO_TOKEN={token}` in the shell that runs marimo.", "token_file": "\n\nFor explicit server authentication, pass `--token-file {token_file}`."}}
+        }),
+        writable: false,
+        configurable: false,
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+title: "Draw your marketing DAG"
+description: "Draw what drives your sales, and get the PyMC-Marketing code for a marketing mix model that matches. The app runs in your browser."
+date: 2027-01-01
+categories: ["Machine learning"]
+image: dag.png
+resources:
+  - app/**
