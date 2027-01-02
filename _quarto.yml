@@ -13,9 +13,7 @@ website:
   site-url: https://johannbouwer.github.io
   open-graph: true
   navbar:
-    right:
-      - text: About
-        href: about.qmd
+    left:
       - icon: github
         href: https://github.com/JohannBouwer
         aria-label: GitHub
@@ -28,6 +26,9 @@ website:
       - icon: rss
         href: index.xml
         aria-label: RSS feed
+    right:
+      - text: About
+        href: about.qmd
 
 format:
   html:

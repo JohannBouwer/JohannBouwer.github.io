@@ -27,7 +27,9 @@ I'm a data scientist working on Bayesian modelling, causal inference and marketi
 
 ::: {#posts}
 :::
+:::::
 
+::::: {.home-likes}
 ## Work I like
 
 {{< include _recommended.md >}}
